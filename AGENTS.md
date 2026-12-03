@@ -31,14 +31,19 @@ This library depends on nothing of its own; the neutral model lives here rather 
 ```
 src/main/java/com/iqkv/foundation/usage/spi/
 ├── package-info.java
-├── UsageReporter.java         # Primary contract: report(UsageReportedEvent)
-├── UsageReportedEvent.java    # Neutral usage statement (record) + trust-boundary validation
-├── SubjectType.java           # TENANT | USER
-├── UsageEventKind.java        # DELTA | SNAPSHOT
-├── MetricUnit.java            # BYTES | COUNT | DURATION_MS | CURRENCY_MINOR | RATIO
-└── MetricKeys.java            # Registered `namespace.key` constants
+├── UsageReporter.java            # Producer contract: report(UsageReportedEvent)
+├── UsageReportedEvent.java       # Neutral usage statement (record) + trust-boundary validation
+├── UsageSnapshotProvider.java    # Source-of-truth contract a domain service implements
+├── UsageSnapshotRequest.java     # Subject + metrics to reconcile (record)
+├── UsageSnapshot.java            # One authoritative level (record)
+├── UsageSnapshotResponse.java    # Levels a domain returns (record)
+├── SubjectType.java              # TENANT | USER
+├── UsageEventKind.java           # DELTA | SNAPSHOT
+├── MetricUnit.java               # BYTES | COUNT | DURATION_MS | CURRENCY_MINOR | RATIO
+└── MetricKeys.java               # Registered `namespace.key` constants
 src/test/java/com/iqkv/foundation/usage/spi/
-└── UsageReportedEventTest.java
+├── UsageReportedEventTest.java
+└── UsageSnapshotTest.java
 ```
 
 ## Design Rules
@@ -46,6 +51,7 @@ src/test/java/com/iqkv/foundation/usage/spi/
 ### What belongs here
 
 - The producer contract (`UsageReporter`) and the neutral event model (`UsageReportedEvent`)
+- The source-of-truth contract (`UsageSnapshotProvider` and its request / response records) the metering layer reconciles gauges against
 - The shared enums every producer and the metering layer must agree on (`SubjectType`, `UsageEventKind`, `MetricUnit`)
 - Registered metric-key constants (`MetricKeys`)
 
@@ -226,13 +232,13 @@ A task is evaluated as done only when all of the following hold:
 
 ### Required gates by change type
 
-| Change type                | Required gates                                                              |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Any change                 | `./mvnw -q compile`, then the narrowest targeted `./mvnw test -Dtest=ClassName` |
-| New or changed contract    | Unit test covering the contract, then full `./mvnw verify`                  |
-| Event model / validation   | Unit test for every validation branch, then full `./mvnw verify`            |
-| Dependency or build config | Full `./mvnw verify`                                                        |
-| Javadoc or `AGENTS.md` only| No code gate — state that none applies                                      |
+| Change type                 | Required gates                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| Any change                  | `./mvnw -q compile`, then the narrowest targeted `./mvnw test -Dtest=ClassName` |
+| New or changed contract     | Unit test covering the contract, then full `./mvnw verify`                      |
+| Event model / validation    | Unit test for every validation branch, then full `./mvnw verify`                |
+| Dependency or build config  | Full `./mvnw verify`                                                            |
+| Javadoc or `AGENTS.md` only | No code gate — state that none applies                                          |
 
 ### Ordering
 

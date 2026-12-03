@@ -9,6 +9,8 @@ gates, reports, billing) live elsewhere.
 The Usage SPI keeps producers decoupled from the metering implementation:
 
 - **Report contract** — `UsageReporter` is the single entry point a service calls to contribute usage.
+- **Source-of-truth contract** — `UsageSnapshotProvider` is what a domain service implements so the
+  metering layer can reconcile gauges against authoritative levels.
 - **Neutral event** — `UsageReportedEvent` carries only subject, metric, value, unit, kind and time; it
   knows nothing about catalogs, blogs or plans.
 - **Registered metrics** — `MetricKeys` holds the `namespace.key` constants, so a typo is a compile

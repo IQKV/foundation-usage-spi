@@ -14,8 +14,25 @@
  * limitations under the License.
  */
 
+package com.iqkv.foundation.usage.spi;
+
 /**
- * JPA / Spring Data infrastructure configuration (datasource, transaction manager, Liquibase/Flyway setup).
- * Bounded-context-specific repository implementations belong in their own {@code adapter.out.persistence} packages.
+ * Unit a metric value is expressed in. Used for formatting and axis labelling, never for arithmetic.
  */
-package com.iqkv.servicename.infrastructure.persistence;
+public enum MetricUnit {
+
+  /** A number of bytes. */
+  BYTES,
+
+  /** A number of discrete things (objects, products, posts, tokens, requests, ...). */
+  COUNT,
+
+  /** A duration in milliseconds. */
+  DURATION_MS,
+
+  /** A monetary amount in the currency's minor unit (for example, cents). */
+  CURRENCY_MINOR,
+
+  /** A dimensionless ratio. */
+  RATIO
+}

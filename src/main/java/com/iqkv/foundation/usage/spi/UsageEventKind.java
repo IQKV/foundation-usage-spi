@@ -14,18 +14,23 @@
  * limitations under the License.
  */
 
-package com.iqkv.servicename;
+package com.iqkv.foundation.usage.spi;
 
-import java.util.TimeZone;
+/**
+ * How the {@code value} of a {@link UsageReportedEvent} is applied to the recorded consumption.
+ *
+ * <p>The metering layer stores both kinds in the same append-only ledger; the consumer decides how to
+ * fold each one into the current totals.
+ */
+public enum UsageEventKind {
 
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
+  /**
+   * A change in consumption; {@code value} is added to the running total (negative for deletes).
+   */
+  DELTA,
 
-@SpringBootApplication
-public class ServicenameApplication {
-
-  public static void main(String[] args) {
-    TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
-    SpringApplication.run(ServicenameApplication.class, args);
-  }
+  /**
+   * A point-in-time level; {@code value} replaces the running total and must be greater than or equal to zero.
+   */
+  SNAPSHOT
 }

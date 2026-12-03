@@ -15,8 +15,12 @@
  */
 
 /**
- * Spring {@code @Configuration} classes and application-wide bean definitions.
- * This is the top-level technical concern; it may reference all other packages but must not
- * contain any business logic.
+ * Service Provider Interface for contributing resource consumption to the platform metering layer.
+ *
+ * <p>Domain services report what a subject has consumed; the metering layer aggregates it and serves
+ * graphs, quota gates, reports and — last — billing. This library defines only the neutral contracts
+ * ({@link com.iqkv.foundation.usage.spi.UsageReportedEvent},
+ * {@link com.iqkv.foundation.usage.spi.UsageReporter} and the shared enums / metric keys); the
+ * implementation and the store live in the metering service, never here.
  */
-package com.iqkv.servicename.infrastructure.config;
+package com.iqkv.foundation.usage.spi;

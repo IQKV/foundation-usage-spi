@@ -226,13 +226,13 @@ A task is evaluated as done only when all of the following hold:
 
 ### Required gates by change type
 
-| Change type                | Required gates                                                              |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Any change                 | `./mvnw -q compile`, then the narrowest targeted `./mvnw test -Dtest=ClassName` |
-| New or changed contract    | Unit test covering the contract, then full `./mvnw verify`                  |
-| Event model / validation   | Unit test for every validation branch, then full `./mvnw verify`            |
-| Dependency or build config | Full `./mvnw verify`                                                        |
-| Javadoc or `AGENTS.md` only| No code gate — state that none applies                                      |
+| Change type                 | Required gates                                                                  |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| Any change                  | `./mvnw -q compile`, then the narrowest targeted `./mvnw test -Dtest=ClassName` |
+| New or changed contract     | Unit test covering the contract, then full `./mvnw verify`                      |
+| Event model / validation    | Unit test for every validation branch, then full `./mvnw verify`                |
+| Dependency or build config  | Full `./mvnw verify`                                                            |
+| Javadoc or `AGENTS.md` only | No code gate — state that none applies                                          |
 
 ### Ordering
 

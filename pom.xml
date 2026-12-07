@@ -9,7 +9,7 @@
     </parent>
     <groupId>com.iqkv</groupId>
     <artifactId>foundation-usage-spi</artifactId>
-    <version>0.24.1-SNAPSHOT</version>
+    <version>0.24.1</version>
     <name>Foundation Usage SPI</name>
     <description>Service Provider Interface for extensible usage backends.</description>
     <url>https://github.com/IQKV/foundation-usage-spi</url>

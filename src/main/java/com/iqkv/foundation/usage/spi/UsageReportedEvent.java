@@ -28,9 +28,9 @@ import java.util.Objects;
  * ({@code subjectType}, {@code subjectKey}), what ({@code metric}, {@code kind}, {@code unit}), how
  * much ({@code value}) and when ({@code occurredAt}).
  *
- * <p>{@code metric} is a registered key in {@code namespace.key} form (see {@link MetricKeys}); the
- * full definition of a metric (unit, kind, aggregation) is owned by the metering layer, so this event
- * stays plan- and domain-agnostic.
+ * <p>{@code metric} is a registered key in {@code namespace.key} form; the full definition of a
+ * metric (unit, kind, aggregation) is owned by the metering layer, so this event stays plan- and
+ * domain-agnostic.
  *
  * @param eventId     producer-generated idempotency key; the ledger deduplicates on it
  * @param subjectType the subject scope (tenant or user)

@@ -13,7 +13,6 @@ The Usage SPI keeps producers decoupled from the metering implementation:
   metering layer can reconcile gauges against authoritative levels.
 - **Neutral event** — `UsageReportedEvent` carries only subject, metric, value, unit, kind and time; it
   knows nothing about catalogs, blogs or plans.
-- **Registered metrics** — `MetricKeys` holds the `namespace.key` constants, so a typo is a compile
   error instead of a silently orphaned metric.
 - **Shared vocabulary** — `SubjectType`, `UsageEventKind` and `MetricUnit` are the enums producers and
   the metering layer agree on.

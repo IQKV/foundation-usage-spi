@@ -19,7 +19,7 @@ domain services (catalog, blog, cms, webstore, ai-chat, …)      producers
         │  depend on
         ▼
 foundation-usage-spi          (contracts: UsageReporter, UsageReportedEvent, SubjectType,
-        ▲                      UsageEventKind, MetricUnit, MetricKeys)
+        ▲                      UsageEventKind, MetricUnit)
         │  implemented by / consumed by
 foundation-billing-service `usage` module  (metering store, ingest consumer, reconciliation, read APIs)
 ```
@@ -39,8 +39,7 @@ src/main/java/com/iqkv/foundation/usage/spi/
 ├── UsageSnapshotResponse.java    # Levels a domain returns (record)
 ├── SubjectType.java              # TENANT | USER
 ├── UsageEventKind.java           # DELTA | SNAPSHOT
-├── MetricUnit.java               # BYTES | COUNT | DURATION_MS | CURRENCY_MINOR | RATIO
-└── MetricKeys.java               # Registered `namespace.key` constants
+└── MetricUnit.java               # BYTES | COUNT | DURATION_MS | CURRENCY_MINOR | RATIO
 src/test/java/com/iqkv/foundation/usage/spi/
 ├── UsageReportedEventTest.java
 └── UsageSnapshotTest.java
@@ -53,7 +52,6 @@ src/test/java/com/iqkv/foundation/usage/spi/
 - The producer contract (`UsageReporter`) and the neutral event model (`UsageReportedEvent`)
 - The source-of-truth contract (`UsageSnapshotProvider` and its request / response records) the metering layer reconciles gauges against
 - The shared enums every producer and the metering layer must agree on (`SubjectType`, `UsageEventKind`, `MetricUnit`)
-- Registered metric-key constants (`MetricKeys`)
 
 ### What does NOT belong here
 
